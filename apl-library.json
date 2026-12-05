@@ -1,0 +1,20 @@
+{
+  "name": "seqeval",
+  "package": "seqeval",
+  "version": "1.0.0",
+  "title": "مكتبة seqeval — مكتبة seqeval للغة APL للغة APL",
+  "description": "مكتبة seqeval للغة APL. كلمات عربية للغة APL تلف حزمة seqeval.",
+  "entry": "seqeval_funcs.py",
+  "license": "PSF-2.0",
+  "python": ">=3.9",
+  "requires": [
+    "seqeval"
+  ],
+  "libraries": [],
+  "keywords": [
+    "apl",
+    "arabic",
+    "seqeval"
+  ],
+  "homepage": "https://github.com/AmmarBasha2011/apl-seqeval"
+}
