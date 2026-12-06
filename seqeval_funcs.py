@@ -1,6 +1,6 @@
 """مولّد تلقائياً — مكتبة seqeval لـ APL.
 
-مكتبة seqeval للغة APL.
+مكتبة seqeval — مكتبة seqeval للغة APL للغة APL.
 
 كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية seqeval، وتُرجم كل اسم إلى مسار
 Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
@@ -9,17 +9,42 @@ Python كامل. كل عنصر يشير إلى كائن Python حقيقي في �
 import re
 
 SEQEVAL_FUNCS = {
-    "سيقيفال_كالباكس_F_1_ميتريكس": "seqeval.callbacks.F1Metrics",
-    "سيقيفال_كالباكس_F_1_ميتريكس_بريديكت": "seqeval.callbacks.F1Metrics.predict",
-    "سيقيفال_كالباكس_F_1_ميتريكس_جد_حشو_فهرس": "seqeval.callbacks.F1Metrics.find_pad_index",
-    "سيقيفال_كالباكس_F_1_ميتريكس_جلب_طول": "seqeval.callbacks.F1Metrics.get_length",
-    "سيقيفال_كالباكس_F_1_ميتريكس_سكور": "seqeval.callbacks.F1Metrics.score",
-    "سيقيفال_كالباكس_F_1_ميتريكس_عند_يبوتش_نهاية": "seqeval.callbacks.F1Metrics.on_epoch_end",
-    "سيقيفال_كالباكس_F_1_ميتريكس_عند_يبوتش_نهاية_فيت": "seqeval.callbacks.F1Metrics.on_epoch_end_fit",
-    "سيقيفال_كالباكس_F_1_ميتريكس_عند_يبوتش_نهاية_فيت_جينيراتور": "seqeval.callbacks.F1Metrics.on_epoch_end_fit_generator",
-    "سيقيفال_كالباكس_F_1_ميتريكس_كونفيرت_يدكس_إلى_اسم": "seqeval.callbacks.F1Metrics.convert_idx_to_name",
+    "سيقيفال_ريبورتيرس_ريبورتير": "seqeval.reporters.Reporter",
+    "سيقيفال_ريبورتيرس_ريبورتير_اكتب": "seqeval.reporters.Reporter.write",
+    "سيقيفال_ريبورتيرس_ريبورتير_ريبورت": "seqeval.reporters.Reporter.report",
+    "سيقيفال_ريبورتيرس_قاموس_ريبورتير": "seqeval.reporters.DictReporter",
+    "سيقيفال_ريبورتيرس_قاموس_ريبورتير_اكتب": "seqeval.reporters.DictReporter.write",
+    "سيقيفال_ريبورتيرس_قاموس_ريبورتير_اكتب_بلانك": "seqeval.reporters.DictReporter.write_blank",
+    "سيقيفال_ريبورتيرس_قاموس_ريبورتير_ريبورت": "seqeval.reporters.DictReporter.report",
+    "سيقيفال_ريبورتيرس_نص_ريبورتير": "seqeval.reporters.StringReporter",
+    "سيقيفال_ريبورتيرس_نص_ريبورتير_اكتب": "seqeval.reporters.StringReporter.write",
+    "سيقيفال_ريبورتيرس_نص_ريبورتير_اكتب_بلانك": "seqeval.reporters.StringReporter.write_blank",
+    "سيقيفال_ريبورتيرس_نص_ريبورتير_اكتب_هيدير": "seqeval.reporters.StringReporter.write_header",
+    "سيقيفال_ريبورتيرس_نص_ريبورتير_ريبورت": "seqeval.reporters.StringReporter.report",
+    "سيقيفال_ستشيم_BILOU": "seqeval.scheme.BILOU",
+    "سيقيفال_ستشيم_IOB1": "seqeval.scheme.IOB1",
+    "سيقيفال_ستشيم_IOB2": "seqeval.scheme.IOB2",
+    "سيقيفال_ستشيم_IOBES": "seqeval.scheme.IOBES",
+    "سيقيفال_ستشيم_IOE1": "seqeval.scheme.IOE1",
+    "سيقيفال_ستشيم_IOE2": "seqeval.scheme.IOE2",
+    "سيقيفال_ستشيم_اوتو_ديتيكت": "seqeval.scheme.auto_detect",
+    "سيقيفال_ستشيم_بريفيكس": "seqeval.scheme.Prefix",
+    "سيقيفال_ستشيم_تاج": "seqeval.scheme.Tag",
+    "سيقيفال_ستشيم_توكين": "seqeval.scheme.Token",
+    "سيقيفال_ستشيم_توكين_تشيك_باتيرنس": "seqeval.scheme.Token.check_patterns",
+    "سيقيفال_ستشيم_توكين_تشيك_تاج": "seqeval.scheme.Token.check_tag",
+    "سيقيفال_ستشيم_توكين_هل_بدء": "seqeval.scheme.Token.is_start",
+    "سيقيفال_ستشيم_توكين_هل_فاليد": "seqeval.scheme.Token.is_valid",
+    "سيقيفال_ستشيم_توكين_هل_نهاية": "seqeval.scheme.Token.is_end",
+    "سيقيفال_ستشيم_توكين_هل_ينسيد": "seqeval.scheme.Token.is_inside",
+    "سيقيفال_ستشيم_توكينس": "seqeval.scheme.Tokens",
+    "سيقيفال_ستشيم_ينتيتي": "seqeval.scheme.Entity",
+    "سيقيفال_ستشيم_ينتيتي_إلى_صف": "seqeval.scheme.Entity.to_tuple",
+    "سيقيفال_ستشيم_ينتيتيس": "seqeval.scheme.Entities",
+    "سيقيفال_ستشيم_ينتيتيس_صفّي": "seqeval.scheme.Entities.filter",
     "سيقيفال_ميتريكس_تسلسل_لابيلينج_اكوراسي_سكور": "seqeval.metrics.sequence_labeling.accuracy_score",
     "سيقيفال_ميتريكس_تسلسل_لابيلينج_بدء_من_مقطع": "seqeval.metrics.sequence_labeling.start_of_chunk",
+    "سيقيفال_ميتريكس_تسلسل_لابيلينج_بريسيسيون_ريكال_فسكور_سوبورت": "seqeval.metrics.sequence_labeling.precision_recall_fscore_support",
     "سيقيفال_ميتريكس_تسلسل_لابيلينج_بريسيسيون_سكور": "seqeval.metrics.sequence_labeling.precision_score",
     "سيقيفال_ميتريكس_تسلسل_لابيلينج_بيرفورمانك_ميسور": "seqeval.metrics.sequence_labeling.performance_measure",
     "سيقيفال_ميتريكس_تسلسل_لابيلينج_جلب_ينتيتيس": "seqeval.metrics.sequence_labeling.get_entities",
@@ -27,17 +52,21 @@ SEQEVAL_FUNCS = {
     "سيقيفال_ميتريكس_تسلسل_لابيلينج_ف_1_سكور": "seqeval.metrics.sequence_labeling.f1_score",
     "سيقيفال_ميتريكس_تسلسل_لابيلينج_كلاسيفيكاتيون_ريبورت": "seqeval.metrics.sequence_labeling.classification_report",
     "سيقيفال_ميتريكس_تسلسل_لابيلينج_نهاية_من_مقطع": "seqeval.metrics.sequence_labeling.end_of_chunk",
+    "سيقيفال_ميتريكس_ف_1_بريسيسيون_ريكال_فسكور_سوبورت": "seqeval.metrics.v1.precision_recall_fscore_support",
+    "سيقيفال_ميتريكس_ف_1_تشيك_كونسيستينت_طول": "seqeval.metrics.v1.check_consistent_length",
+    "سيقيفال_ميتريكس_ف_1_فريد_لابيلس": "seqeval.metrics.v1.unique_labels",
+    "سيقيفال_ميتريكس_ف_1_كلاسيفيكاتيون_ريبورت": "seqeval.metrics.v1.classification_report",
 }
 
 SEQEVAL_CONSTS = {
 }
 
-IMPORT_MODULES = ['seqeval', 'seqeval.callbacks', 'seqeval.metrics.sequence_labeling']
+IMPORT_MODULES = ['seqeval', 'seqeval.metrics.sequence_labeling', 'seqeval.metrics.v1', 'seqeval.reporters', 'seqeval.scheme']
 IMPORT_CHECK = r"(?<![\w.])(?:seqeval)\."
 IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
 
 SEQEVAL_HELP = [
-    "# seqeval - مكتبة seqeval للغة APL",
+    "# seqeval - مكتبة seqeval — مكتبة seqeval للغة APL للغة APL",
 ]
 
 _SEQEVAL_TOKEN = re.compile(
