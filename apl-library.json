@@ -3,7 +3,7 @@
  "package": "seqeval",
  "version": "1.0.0",
  "title": "مكتبة seqeval للغة APL",
- "description": "مكتبة seqeval للغة APL. كلمات عربية للغة APL تلف حزمة seqeval.",
+ "description": "تقييم وسم التسلسلات بأسماء عربية: الدقة والتقارير.",
  "entry": "seqeval_funcs.py",
  "license": "PSF-2.0",
  "python": ">=3.9",
